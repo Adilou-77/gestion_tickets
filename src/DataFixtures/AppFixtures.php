@@ -21,10 +21,11 @@ class AppFixtures extends Fixture
     {
         // Création des catégories
         $categories = [
-            'Technique',
-            'Facturation',
-            'Compte utilisateur',
-            'Autre'
+            'Incident',
+            'Panne',
+            'Evolution',
+            'Anomalie',
+            'Information'
         ];
 
         foreach ($categories as $nom) {
@@ -37,8 +38,7 @@ class AppFixtures extends Fixture
         // Création des statuts
         $statuts = [
             'Nouveau',
-            'En cours',
-            'En attente',
+            'Ouvert',
             'Résolu',
             'Fermé'
         ];
