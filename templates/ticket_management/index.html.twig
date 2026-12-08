@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des tickets - Gestion des tickets{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5">
+
+    <main>
+        <h1>Liste des tickets</h1>
+
+        <p>Consultez les tickets soumis par les utilisateurs.</p>
+
+        {% if tickets is empty %}
+
+            <p>Aucun ticket n'a été enregistré pour le moment.</p>
+
+        {% else %}
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <caption>Liste des tickets classés du plus récent au plus ancien</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Référence</th>
+                            <th scope="col">Auteur</th>
+                            <th scope="col">Date d'ouverture</th>
+                            <th scope="col">Catégorie</th>
+                            <th scope="col">Statut</th>
+                            <th scope="col">Responsable</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for ticket in tickets %}
+                            <tr>
+                                <td>{{ ticket.id }}</td>
+                                <td>{{ ticket.auteur }}</td>
+                                <td>{{ ticket.dateOuverture|date('d/m/Y H:i') }}</td>
+                                <td>{{ ticket.categorie.nom }}</td>
+                                <td>{{ ticket.statut.nom }}</td>
+                                <td>
+                                    {% if ticket.responsable %}
+                                        {{ ticket.responsable.email }}
+                                    {% else %}
+                                        Non attribué
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+{% endblock %}
