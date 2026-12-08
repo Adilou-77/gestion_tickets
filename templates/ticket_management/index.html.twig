@@ -31,6 +31,7 @@
                             <th scope="col">Catégorie</th>
                             <th scope="col">Statut</th>
                             <th scope="col">Responsable</th>
+                            <th scope="col">Action</th>
                         </tr>
                     </thead>
 
@@ -48,6 +49,11 @@
                                     {% else %}
                                         Non attribué
                                     {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ path('app_ticket_show', {'id': ticket.id}) }}">
+                                        Consulter
+                                    </a>
                                 </td>
                             </tr>
                         {% endfor %}

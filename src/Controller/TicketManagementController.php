@@ -23,4 +23,19 @@ final class TicketManagementController extends AbstractController
             'tickets' => $tickets,
         ]);
     }
+
+    #[Route('/tickets/{id}', name: 'app_ticket_show')]
+    #[IsGranted('ROLE_USER')]
+    public function show(int $id, TicketRepository $ticketRepository): Response
+    {
+        $ticket = $ticketRepository->find($id);
+
+        if (!$ticket) {
+            throw $this->createNotFoundException('Ticket introuvable.');
+        }
+
+        return $this->render('ticket_management/detail.html.twig', [
+            'ticket' => $ticket,
+        ]);
+    }
 }
