@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des catégories{% endblock %}
+
+{% block body %}
+
+    <h1>Gestion des catégories</h1>
+    {% for message in app.flashes('success') %}
+    <div>{{ message }}</div>
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+    <div>{{ message }}</div>
+    {% endfor %}
+
+    <a href="{{ path('app_categorie_new') }}">Ajouter une catégorie</a>
+
+    <ul>
+            {% for categorie in categories %}
+        <li>
+            {{ categorie.nom }}
+
+            <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}">
+                Modifier
+            </a>
+
+            <form method="post"
+                  action="{{ path('app_categorie_delete', {'id': categorie.id}) }}"
+                  onsubmit="return confirm('Voulez-vous vraiment supprimer cette catégorie ?');">
+
+                <input type="hidden"
+                       name="_token"
+                       value="{{ csrf_token('delete' ~ categorie.id) }}">
+
+                <button type="submit">Supprimer</button>
+            </form>
+        </li>
+            {% else %}
+        <li>Aucune catégorie enregistrée.</li>
+            {% endfor %}
+    </ul>
+
+{% endblock %}

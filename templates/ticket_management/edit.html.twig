@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier le ticket{% endblock %}
+
+{% block body %}
+
+    <h1>Modifier le ticket n°{{ ticket.id }}</h1>
+
+    {{ form_start(form) }}
+
+        {{ form_widget(form) }}
+
+        <button type="submit">Enregistrer les modifications</button>
+
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_ticket_show', {'id': ticket.id}) }}">
+        Retour au ticket
+    </a>
+
+{% endblock %}

@@ -86,4 +86,40 @@ final class TicketManagementControllerTest extends WebTestCase
 
         self::assertResponseRedirects('/login');
     }
+
+    public function testAgentCannotAccessTicketEdit(): void
+    {
+        $agent = new User();
+        $agent->setEmail('agent-edit-test@example.com');
+        $agent->setRoles(['ROLE_USER']);
+        $agent->setPassword('test-password');
+
+        $entityManager = static::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->persist($agent);
+        $entityManager->flush();
+
+        $this->client->loginUser($agent);
+
+        $this->client->request('GET', '/tickets/1/modifier');
+
+        self::assertResponseStatusCodeSame(403);
+    }
+
+    public function testAdminCanAccessTicketEdit(): void
+    {
+        $admin = new User();
+        $admin->setEmail('admin-edit-test@example.com');
+        $admin->setRoles(['ROLE_ADMIN']);
+        $admin->setPassword('test-password');
+
+        $entityManager = static::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->persist($admin);
+        $entityManager->flush();
+
+        $this->client->loginUser($admin);
+
+        $this->client->request('GET', '/tickets/1/modifier');
+
+        self::assertResponseIsSuccessful();
+    }
 }

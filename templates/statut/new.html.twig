@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un statut{% endblock %}
+
+{% block body %}
+
+    <h1>Ajouter un statut</h1>
+
+    {{ form_start(form) }}
+
+        {{ form_widget(form) }}
+
+        <button type="submit">Enregistrer</button>
+
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_statut_index') }}">Retour aux statuts</a>
+
+{% endblock %}

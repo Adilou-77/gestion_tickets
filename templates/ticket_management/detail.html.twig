@@ -29,6 +29,11 @@
         <a href="{{ path('app_ticket_status_edit', {'id': ticket.id}) }}">
             Modifier le statut
         </a>
+        {% if is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('app_ticket_edit', {'id': ticket.id}) }}">
+            Modifier le ticket
+        </a>
+        {% endif %}
 
     <p><strong>Responsable :</strong>
         {% if ticket.responsable %}

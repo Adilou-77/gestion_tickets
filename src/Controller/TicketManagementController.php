@@ -10,6 +10,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use App\Form\StatutType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
+use App\Form\TicketEditType;
 
 final class TicketManagementController extends AbstractController
 {
@@ -71,6 +72,40 @@ final class TicketManagementController extends AbstractController
         }
 
         return $this->render('ticket_management/statut.html.twig', [
+            'form' => $form,
+            'ticket' => $ticket,
+        ]);
+    }
+
+    #[Route('/tickets/{id}/modifier', name: 'app_ticket_edit')]
+    #[IsGranted('ROLE_ADMIN')]
+    public function edit(
+        int $id,
+        Request $request,
+        TicketRepository $ticketRepository,
+        EntityManagerInterface $entityManager
+    ): Response {
+        $ticket = $ticketRepository->find($id);
+
+        if (!$ticket) {
+            throw $this->createNotFoundException('Ticket introuvable.');
+        }
+
+        $form = $this->createForm(TicketEditType::class, $ticket);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Le ticket a été modifié.');
+
+            return $this->redirectToRoute('app_ticket_show', [
+                'id' => $ticket->getId(),
+            ]);
+        }
+
+        return $this->render('ticket_management/edit.html.twig', [
             'form' => $form,
             'ticket' => $ticket,
         ]);
