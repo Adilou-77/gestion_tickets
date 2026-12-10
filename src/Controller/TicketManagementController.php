@@ -43,7 +43,7 @@ final class TicketManagementController extends AbstractController
     }
 
     #[Route('/tickets/{id}/statut', name: 'app_ticket_status_edit')]
-    #[IsGranted('ROLE_ADMIN')]
+    #[IsGranted('ROLE_USER')]
     public function editStatut(
         int $id,
         Request $request,
