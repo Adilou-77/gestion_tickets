@@ -79,4 +79,11 @@ final class TicketManagementControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
     }
+
+    public function testAnonymousUserCannotAccessStatusEdit(): void
+    {
+        $this->client->request('GET', '/tickets/1/statut');
+
+        self::assertResponseRedirects('/login');
+    }
 }
