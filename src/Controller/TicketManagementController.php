@@ -12,6 +12,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use App\Form\TicketEditType;
 
+
 final class TicketManagementController extends AbstractController
 {
     #[Route('/tickets', name: 'app_ticket_list')]

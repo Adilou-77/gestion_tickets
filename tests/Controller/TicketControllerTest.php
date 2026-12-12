@@ -3,6 +3,9 @@
 namespace App\Tests\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Entity\Categorie;
+use App\Repository\TicketRepository;
+use Doctrine\ORM\EntityManagerInterface;
 
 final class TicketControllerTest extends WebTestCase
 {
@@ -27,11 +30,17 @@ final class TicketControllerTest extends WebTestCase
         $client = static::createClient();
 
         $crawler = $client->request('GET', '/');
+        $categorie = static::getContainer()
+            ->get(EntityManagerInterface::class)
+            ->getRepository(Categorie::class)
+            ->findOneBy([]);
+
+        $this->assertNotNull($categorie);
 
         $form = $crawler->selectButton('Envoyer le ticket')->form([
             'ticket[auteur]' => 'test@example.fr',
             'ticket[description]' => 'Je rencontre un problème avec mon compte utilisateur.',
-            'ticket[categorie]' => '5',
+            'ticket[categorie]' => (string) $categorie->getId(),
         ]);
 
         $client->submit($form);
@@ -39,9 +48,8 @@ final class TicketControllerTest extends WebTestCase
         self::assertResponseRedirects('/');
 
         $client->followRedirect();
-
         $ticketRepository = static::getContainer()->get(
-            \App\Repository\TicketRepository::class
+            TicketRepository::class
         );
 
         $ticket = $ticketRepository->findOneBy([
@@ -57,11 +65,17 @@ final class TicketControllerTest extends WebTestCase
         $client = static::createClient();
 
         $crawler = $client->request('GET', '/');
+        $categorie = static::getContainer()
+            ->get(EntityManagerInterface::class)
+            ->getRepository(Categorie::class)
+            ->findOneBy([]);
+
+        $this->assertNotNull($categorie);
 
         $form = $crawler->selectButton('Envoyer le ticket')->form([
             'ticket[auteur]' => 'invalide@example.fr',
             'ticket[description]' => 'Trop court',
-            'ticket[categorie]' => '5',
+            'ticket[categorie]' => (string) $categorie->getId(),
         ]);
 
         $client->submit($form);
@@ -75,11 +89,17 @@ final class TicketControllerTest extends WebTestCase
         $client = static::createClient();
 
         $crawler = $client->request('GET', '/');
+        $categorie = static::getContainer()
+            ->get(EntityManagerInterface::class)
+            ->getRepository(Categorie::class)
+            ->findOneBy([]);
+
+        $this->assertNotNull($categorie);
 
         $form = $crawler->selectButton('Envoyer le ticket')->form([
             'ticket[auteur]' => 'troplong@example.fr',
             'ticket[description]' => str_repeat('A', 251),
-            'ticket[categorie]' => '5',
+            'ticket[categorie]' => (string) $categorie->getId(),
         ]);
 
         $client->submit($form);
