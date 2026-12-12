@@ -13,7 +13,7 @@ final class StatutControllerTest extends WebTestCase
         $client = static::createClient();
 
         $admin = new User();
-        $admin->setEmail('admin-statut-test@example.com');
+        $admin->setEmail('admin-statut-test-' . uniqid() . '@example.com');
         $admin->setRoles(['ROLE_ADMIN']);
         $admin->setPassword('test-password');
 

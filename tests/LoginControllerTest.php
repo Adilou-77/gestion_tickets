@@ -15,18 +15,30 @@ class LoginControllerTest extends WebTestCase
     protected function setUp(): void
     {
         $this->client = static::createClient();
+
         $container = static::getContainer();
         $em = $container->get('doctrine.orm.entity_manager');
-        $userRepository = $em->getRepository(User::class);
 
-        // Remove any existing users from the test database
+        $userRepository = $em->getRepository(User::class);
+        $ticketRepository = $em->getRepository(\App\Entity\Ticket::class);
+
+        // Retirer les responsables des tickets avant de supprimer les utilisateurs
+        foreach ($ticketRepository->findAll() as $ticket) {
+            if ($ticket->getResponsable() !== null) {
+                $ticket->setResponsable(null);
+            }
+        }
+
+        $em->flush();
+
+        // Supprimer les utilisateurs existants
         foreach ($userRepository->findAll() as $user) {
             $em->remove($user);
         }
 
         $em->flush();
 
-        // Create a User fixture
+    // Créer un utilisateur de test
         /** @var UserPasswordHasherInterface $passwordHasher */
         $passwordHasher = $container->get('security.user_password_hasher');
 

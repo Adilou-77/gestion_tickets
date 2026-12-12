@@ -58,11 +58,24 @@ final class TicketManagementController extends AbstractController
             throw $this->createNotFoundException('Ticket introuvable.');
         }
 
+        $ancienStatut = $ticket->getStatut()?->getNom();
+
         $form = $this->createForm(StatutType::class, $ticket);
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
+            $nouveauStatut = $ticket->getStatut()?->getNom();
+
+            if ($nouveauStatut === 'Fermé' && $ancienStatut !== 'Fermé') {
+                $ticket->setDateCloture(new \DateTimeImmutable());
+            }
+
+            if ($nouveauStatut !== 'Fermé') {
+                $ticket->setDateCloture(null);
+            }
+
             $entityManager->flush();
 
             $this->addFlash('success', 'Le statut du ticket a été modifié.');
@@ -92,11 +105,25 @@ final class TicketManagementController extends AbstractController
             throw $this->createNotFoundException('Ticket introuvable.');
         }
 
+        $ancienStatut = $ticket->getStatut()?->getNom();
+
         $form = $this->createForm(TicketEditType::class, $ticket);
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $nouveauStatut = $ticket->getStatut()?->getNom();
+
+            if ($nouveauStatut === 'Fermé' && $ancienStatut !== 'Fermé') {
+                if ($ticket->getDateCloture() === null) {
+                    $ticket->setDateCloture(new \DateTimeImmutable());
+                }
+            }
+
+            if ($nouveauStatut !== 'Fermé') {
+                $ticket->setDateCloture(null);
+            }
+
             $entityManager->flush();
 
             $this->addFlash('success', 'Le ticket a été modifié.');

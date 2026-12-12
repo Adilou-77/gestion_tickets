@@ -13,7 +13,7 @@ final class CategorieControllerTest extends WebTestCase
         $client = static::createClient();
 
         $admin = new User();
-        $admin->setEmail('admin-categorie-test@example.com');
+        $admin->setEmail('admin-categorie-test-' . uniqid() . '@example.com');
         $admin->setRoles(['ROLE_ADMIN']);
         $admin->setPassword('test-password');
 
