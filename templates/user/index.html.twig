@@ -3,32 +3,28 @@
 {% block title %}Gestion des utilisateurs{% endblock %}
 
 {% block body %}
-    <div class="container mt-4">
+
+    <div class="container">
+
         <h1>Gestion des utilisateurs</h1>
 
-        <a href="{{ path('app_user_new') }}" class="btn btn-primary mb-3">
-            Ajouter un utilisateur
-        </a>
+        <p>Consultez et gérez les comptes des administrateurs et des agents.</p>
 
-        {% for message in app.flashes('success') %}
-            <div class="alert alert-success">
-                {{ message }}
-            </div>
-        {% endfor %}
+        <p>
+            <a href="{{ path('app_user_new') }}" class="btn-action">
+                Ajouter un utilisateur
+            </a>
+        </p>
 
-        {% for message in app.flashes('error') %}
-            <div class="alert alert-danger">
-                {{ message }}
-            </div>
-        {% endfor %}
+        <table>
+            <caption>Liste des utilisateurs enregistrés</caption>
 
-        <table class="table table-striped">
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Adresse e-mail</th>
-                    <th>Rôle</th>
-                    <th>Actions</th>
+                    <th scope="col">ID</th>
+                    <th scope="col">Adresse e-mail</th>
+                    <th scope="col">Rôle</th>
+                    <th scope="col">Actions</th>
                 </tr>
             </thead>
 
@@ -45,24 +41,22 @@
                             {% endif %}
                         </td>
                         <td>
-                            <a href="{{ path('app_user_edit', {'id': user.id}) }}"
-                               class="btn btn-warning btn-sm">
-                                Modifier
-                            </a>
+                            <div class="actions">
+                                <a href="{{ path('app_user_edit', {'id': user.id}) }}">
+                                    Modifier
+                                </a>
 
-                            <form method="post"
-                                  action="{{ path('app_user_delete', {'id': user.id}) }}"
-                                  style="display:inline-block"
-                                  onsubmit="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');">
+                                <form method="post"
+                                      action="{{ path('app_user_delete', {'id': user.id}) }}"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');">
 
-                                <input type="hidden"
-                                       name="_token"
-                                       value="{{ csrf_token('delete' ~ user.id) }}">
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('delete' ~ user.id) }}">
 
-                                <button type="submit" class="btn btn-danger btn-sm">
-                                    Supprimer
-                                </button>
-                            </form>
+                                    <button type="submit">Supprimer</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 {% else %}
@@ -72,5 +66,7 @@
                 {% endfor %}
             </tbody>
         </table>
+
     </div>
+
 {% endblock %}

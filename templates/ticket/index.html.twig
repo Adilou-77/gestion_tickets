@@ -4,44 +4,32 @@
 
 {% block body %}
 
-<div class="container mt-5">
+<div class="container">
 
-    <header class="d-flex justify-content-between align-items-center mb-5">
-        <h1>Gestion des tickets</h1>
+    <h1>Gestion des tickets</h1>
 
-        <a href="#" class="btn btn-outline-primary">
-            Connexion
-        </a>
-    </header>
+    <section>
+        <h2>Soumettre un ticket</h2>
 
-    <main>
-        {% for message in app.flashes('success') %}
-            <div class="alert alert-success" role="alert">
-                {{ message }}
-            </div>
-        {% endfor %}
-        <section class="mb-5">
-            <h2>Soumettre un ticket</h2>
+        <p>
+            Vous rencontrez un problème ou souhaitez effectuer une demande ?
+            Remplissez le formulaire ci-dessous.
+        </p>
 
-            <p>
-                Vous rencontrez un problème ou souhaitez effectuer une demande ?
-                Remplissez le formulaire ci-dessous.
-            </p>
+        {{ form_start(form) }}
 
-            {{ form_start(form) }}
+        {{ form_row(form.auteur) }}
 
-            {{ form_row(form.auteur) }}
+        {{ form_row(form.description) }}
 
-            {{ form_row(form.description) }}
+        {{ form_row(form.categorie) }}
 
-            {{ form_row(form.categorie) }}
+        {{ form_row(form.submit) }}
 
-            {{ form_row(form.submit) }}
+        {{ form_end(form) }}
 
-            {{ form_end(form) }}
+    </section>
 
-        </section>
-    </main>
 </div>
 
 {% endblock %}
